@@ -4,40 +4,26 @@
 class Entity
 {
 public:
-    // Func: Default constructor for Entity
-    // Pre:  Entity is not initialized
-    // Post: Entity is initialized with x=0, y=0
+    // Pre: None. Post: Entity is at (0,0).
     Entity();
-    // Func: Paramaterized constructor for Entity
-    // Pre:  Entity is not initialized
-    // Post: Entity is initialized with x=x, y=y
-    Entity(int x, int y); //constructor
-
-    // Func: Returns x
+    // Pre: None. Post: Entity is at (x,y).
+    Entity(int x, int y);
+    // Pre: Entity exists. Post: Returns x; entity unchanged.
     int getX() const;
-    void setX(const int x);
-    // Func: Returns y
+    // Pre: Entity exists. Post: Changes x to the supplied value.
+    void setX(int x);
+    // Pre: Entity exists. Post: Returns y; entity unchanged.
     int getY() const;
-    void setY(const int y);
-
-    // Func: Changes position of Entity to given coordinates, does not
-    //       provide any bounds checking
-    // Pre:  Entity is initialized
-    // Post: Entity's x and y have been set to new x and y
-    void move(const int x, const int y);
-    // Func: Changes position of Entity to the position of another entity
-    // Pre:  Entity and newPos are initialized
-    // Post: Entity's x and y have been set to newPos x and y
-    void move(const Entity newPos);
-
-
-    // Func: Returns if this and other share the same x and y values
-    // Pre:  Both this and other anre initialized
+    // Pre: Entity exists. Post: Changes y to the supplied value.
+    void setY(int y);
+    // Pre: Caller has validated coordinates. Post: Updates position.
+    void move(int x, int y);
+    // Pre: Caller has validated newPos. Post: Copies newPos's position.
+    void move(const Entity& newPos);
+    // Pre: Both objects initialized. Post: Returns whether positions match.
     bool operator==(const Entity& other) const;
-
 private:
-    int x; //x-coord
-    int y; //y-coord
+    int x;
+    int y;
 };
-
 #endif
