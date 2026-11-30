@@ -6,12 +6,10 @@
 Enemy::Enemy() : Enemy(0, 0) {}
 Enemy::Enemy(int x,int y) : Entity(x, y) {}
 
-void Enemy::move(const Maze maze, const Entity& player)
+void Enemy::updateEnemy(const Maze maze, const Entity& player)
 {
-    Entity newPos;
-    newPos = getMove(maze, player);
-    this->setX(newPos.getX());
-    this->setY(newPos.getY());
+    Entity newPos = getMove(maze, player);
+    move(newPos);
 }
 
 Entity Enemy::getMove(const Maze maze, const Entity& player)

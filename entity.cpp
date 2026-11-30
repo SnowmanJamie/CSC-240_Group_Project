@@ -20,6 +20,17 @@ void Entity::setY(const int y)
     this->y = y;
 }
 
+void Entity::move(const int x, const int y)
+{
+    setX(x);
+    setY(y);
+}
+void Entity::move(const Entity newPos)
+{
+    setX(newPos.getX());
+    setY(newPos.getY());
+}
+
 bool Entity::operator==(const Entity& other) const
 {
     return (x == other.x && y == other.y);

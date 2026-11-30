@@ -43,7 +43,7 @@ public:
     Enemy();
     Enemy(int x,int y);
 
-    void move(const Maze maze, const Entity& player);
+    void updateEnemy(const Maze maze, const Entity& player);
     Entity getMove(const Maze maze, const Entity& player);
 };
 

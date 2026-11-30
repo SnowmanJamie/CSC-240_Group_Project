@@ -17,7 +17,7 @@ int main()
 
   while(!(enemy == player))
   {
-    enemy.move(testMaze, player);
+    enemy.updateEnemy(testMaze, player);
     cout << "(" << enemy.getX() << "," << enemy.getY() << ")" << endl;
   }
 

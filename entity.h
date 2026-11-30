@@ -20,6 +20,17 @@ public:
     int getY() const;
     void setY(const int y);
 
+    // Func: Changes position of Entity to given coordinates, does not
+    //       provide any bounds checking
+    // Pre:  Entity is initialized
+    // Post: Entity's x and y have been set to new x and y
+    void move(const int x, const int y);
+    // Func: Changes position of Entity to the position of another entity
+    // Pre:  Entity and newPos are initialized
+    // Post: Entity's x and y have been set to newPos x and y
+    void move(const Entity newPos);
+
+
     // Func: Returns if this and other share the same x and y values
     // Pre:  Both this and other anre initialized
     bool operator==(const Entity& other) const;
