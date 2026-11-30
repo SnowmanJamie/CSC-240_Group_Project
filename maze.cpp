@@ -25,7 +25,7 @@ void Maze::display(const Entity& player, const Entity& enemy, const Entity& exit
             }
             if(row==exit.getY() && col==exit.getX()) //check for exit loc
             {
-                rowToPrint.append("E");
+                rowToPrint.append("O");
                 continue;
             }
 
