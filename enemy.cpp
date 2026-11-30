@@ -18,8 +18,8 @@ Entity Enemy::getMove(const Maze maze, const Entity& player)
     const int directionX[] = {-1, 0, 1, 0};
     const int directionY[] = {0, 1, 0, -1};
 
-    int rows = maze.getSize();
-    int cols = maze.getSize();
+    int rows = maze.getRows()+1;
+    int cols = maze.getCols()+1;
 
     std::priority_queue<Node, std::vector<Node>, std::greater<Node>> unchecked;
     std::vector<std::vector<bool>>   checked(rows, std::vector<bool>(cols, false));
