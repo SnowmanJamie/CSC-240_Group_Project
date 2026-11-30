@@ -1,6 +1,7 @@
 // Main file
 // Added Nov 8, 2026
-// There's nothing in here, this was written in a text editor, it hasn't even been tested yet.
+// Finalized Nov 29, 2026
+// Jamie Listner
 
 #include <iostream>
 #include "entity.h"
@@ -11,59 +12,70 @@ using namespace std;
 
 int main()
 {
-  Enemy enemy(1,1);
-  Entity player(1, 5);
-  Entity exit(1, 3);
-  Maze board;
-  string playerMove;
-  Entity newMove;
-  bool playing = true;
+    // Define player, enemy, and exit locations
+    Enemy enemy(1,1);
+    Entity player(1, 5);
+    Entity exit(1, 3);
+    Maze board;
 
-  while(playing)
-  {
-    newMove.move(0,0);
-    board.display(player, enemy, exit);
+    // Define essential game variables
+    string playerMove;
+    Entity newMove;
+    bool playing = true;  //false when game ends
+    int enemyCounter = 0; //counts turns to determine if enemy should move
 
-    do
+    // Main game loop
+    while(playing)
     {
-        cout << "Enter move (L, R, U, D): ";
-        cin >> playerMove;
+        newMove.move(0,0); //reset newMove
+        board.display(player, enemy, exit);
 
-        if(playerMove == "L")
+        // Get player move
+        do
         {
-            newMove.move((player.getX()-1), player.getY());
-        }
-        else if(playerMove == "R")
-        {
-            newMove.move((player.getX()+1), player.getY());
-        }
-        else if(playerMove == "U")
-        {
-            newMove.move(player.getX(), (player.getY()+1));
-        }
-        else if(playerMove == "D")
+            cout << "Enter move (L, R, U, D): ";
+            cin >> playerMove;
+
+            if(playerMove == "L")      //left
+            {
+                newMove.move((player.getX()-1), player.getY());
+            }
+            else if(playerMove == "R") //right
+            {
+                newMove.move((player.getX()+1), player.getY());
+            }
+            else if(playerMove == "U") //up
+            {
+                newMove.move(player.getX(), (player.getY()+1));
+            }
+            else if(playerMove == "D") //down
         {
             newMove.move(player.getX(), (player.getY()-1));
         }
 
-    } while (!(board.isValidMove(newMove.getX(), newMove.getY())));
+        } while (!(board.isValidMove(newMove.getX(), newMove.getY())));
     
-    player.move(newMove);
+        player.move(newMove); //only runs when above loop terminates
 
-    cout << endl;
-    enemy.updateEnemy(board, player);
+        // Only move the enemy every other turn
+        if(enemyCounter % 2 == 0)
+            enemy.updateEnemy(board, player);
+        enemyCounter++;
 
-    if (enemy == player)
-    {
-        cout << "You have been caught!\nGAME OVER!" << endl;
-        playing = false;
-    }
-    else if (player == exit)
+        cout << endl;
+
+        // Check game end conditions
+        if (enemy == player) //lose
+        {
+            cout << "You have been caught!\nGAME OVER!" << endl;
+            playing = false;
+        }
+        else if (player == exit) //win
     {
         cout << "You made it to the exit!\nGAME OVER!" << endl;
         playing = false;
     }
-  }
+    }
 
   return 0;
 }
