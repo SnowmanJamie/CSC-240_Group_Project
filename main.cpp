@@ -3,7 +3,7 @@
 // There's nothing in here, this was written in a text editor, it hasn't even been tested yet.
 
 #include <iostream>
-#include "square.h"
+#include "entity.h"
 #include "enemy.h"
 #include "maze.h"
 
@@ -12,7 +12,7 @@ using namespace std;
 int main()
 {
   Enemy enemy(1,1);
-  Square player(5, 5);
+  Entity player(5, 5);
   Maze testMaze;
 
   while(!(enemy == player))

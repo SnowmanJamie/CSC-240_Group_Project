@@ -4,17 +4,17 @@
 
 
 Enemy::Enemy() : Enemy(0, 0) {}
-Enemy::Enemy(int x,int y) : Square(x, y) {}
+Enemy::Enemy(int x,int y) : Entity(x, y) {}
 
-void Enemy::move(const Maze maze, const Square& player)
+void Enemy::move(const Maze maze, const Entity& player)
 {
-    Square newPos;
+    Entity newPos;
     newPos = getMove(maze, player);
     this->setX(newPos.getX());
     this->setY(newPos.getY());
 }
 
-Square Enemy::getMove(const Maze maze, const Square& player)
+Entity Enemy::getMove(const Maze maze, const Entity& player)
 {
     // Transformations for moves up, right, down, left
     const int directionX[] = {-1, 0, 1, 0};
@@ -54,7 +54,7 @@ Square Enemy::getMove(const Maze maze, const Square& player)
 
                 if(newX == this->getX() && newY == this->getY())
                 {
-                    Square returnValue(current.getX(), current.getY());
+                    Entity returnValue(current.getX(), current.getY());
                     return returnValue;
                 }
 
@@ -79,5 +79,5 @@ Square Enemy::getMove(const Maze maze, const Square& player)
     }
     
     //NO PATH (something went wrong)
-    return(Square());
+    return(Entity());
 }

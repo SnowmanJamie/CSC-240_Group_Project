@@ -11,16 +11,16 @@
 #ifndef ENEMY_H
 #define ENEMY_H
 
-#include "square.h"
+#include "entity.h"
 #include "maze.h"
 
-struct Node : Square
+struct Node : Entity
 {
     int f;
     int g;
     int h;
 
-    Node(int x, int y, int f, int g, int h) : Square(x, y)
+    Node(int x, int y, int f, int g, int h) : Entity(x, y)
     {
         this->f = f;
         this->g = g;
@@ -37,14 +37,14 @@ struct Node : Square
     }
 };
 
-class Enemy : public Square
+class Enemy : public Entity
 {
 public:
     Enemy();
     Enemy(int x,int y);
 
-    void move(const Maze maze, const Square& player);
-    Square getMove(const Maze maze, const Square& player);
+    void move(const Maze maze, const Entity& player);
+    Entity getMove(const Maze maze, const Entity& player);
 };
 
 
