@@ -1,81 +1,63 @@
 #include "enemy.h"
+#include <climits>
+#include <cstdlib>
+#include <functional>
 #include <queue>
 #include <vector>
 
-
 Enemy::Enemy() : Enemy(0, 0) {}
-Enemy::Enemy(int x,int y) : Entity(x, y) {}
+Enemy::Enemy(int x, int y) : Entity(x, y) {}
 
-void Enemy::updateEnemy(const Maze maze, const Entity& player)
+void Enemy::updateEnemy(const Maze& maze, const Entity& player)
 {
-    Entity newPos = getMove(maze, player);
-    move(newPos);
+    move(getMove(maze, player));
 }
 
-Entity Enemy::getMove(const Maze maze, const Entity& player)
+Entity Enemy::getMove(const Maze& maze, const Entity& player) const
 {
-    // Transformations for moves up, right, down, left
-    const int directionX[] = {-1, 0, 1, 0};
-    const int directionY[] = {0, 1, 0, -1};
+    const Entity start(getX(), getY());
+    if (start == player || !maze.isValidMove(start.getX(), start.getY()) ||
+        !maze.isValidMove(player.getX(), player.getY())) return start;
 
-    int rows = maze.getRows()+1;
-    int cols = maze.getCols()+1;
+    const int rows = maze.getRows();
+    const int cols = maze.getCols();
+    const int dx[] = {1, -1, 0, 0};
+    const int dy[] = {0, 0, 1, -1};
+    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> frontier;
+    std::vector<std::vector<int>> best(rows, std::vector<int>(cols, INT_MAX));
+    std::vector<std::vector<Entity>> previous(rows, std::vector<Entity>(cols));
+    int initialH = std::abs(getX() - player.getX()) +
+                   std::abs(getY() - player.getY());
+    frontier.push(Node(getX(), getY(), 0, initialH));
+    best[getY()][getX()] = 0;
 
-    std::priority_queue<Node, std::vector<Node>, std::greater<Node>> unchecked;
-    std::vector<std::vector<bool>>   checked(rows, std::vector<bool>(cols, false));
-    std::vector<std::vector<int>>    gScore(rows, std::vector<int>(cols, INT_MAX));
-
-    Node first(player.getX(), player.getY(), 0, 0, 0);
-    gScore[player.getX()][player.getY()] = 0;
-    unchecked.push(first);
-
-
-    // A* Algorithm loop
-    while (!unchecked.empty())
+    while (!frontier.empty())
     {
-        // Get square with lowest f-score
-        Node current = unchecked.top();
-        unchecked.pop();
-
-        // Mark current square as checked
-        checked[current.getX()][current.getY()] = true;
-
-        // Search adjacent cells
+        Node current = frontier.top();
+        frontier.pop();
+        int x = current.getX(), y = current.getY();
+        if (current.g != best[y][x]) continue; // stale queue entry
+        if (x == player.getX() && y == player.getY())
+        {
+            Entity step = player;
+            while (!(previous[step.getY()][step.getX()] == start))
+                step = previous[step.getY()][step.getX()];
+            return step;
+        }
         for (int i = 0; i < 4; ++i)
         {
-            int newX = current.getX() + directionX[i];
-            int newY = current.getY() + directionY[i];
-
-            // Check grid boundaries and walkability
-            if (maze.isValidMove(newX, newY))
+            int nx = x + dx[i], ny = y + dy[i];
+            if (!maze.isValidMove(nx, ny)) continue;
+            int proposedG = current.g + 1;
+            if (proposedG < best[ny][nx])
             {
-
-                if(newX == this->getX() && newY == this->getY())
-                {
-                    Entity returnValue(current.getX(), current.getY());
-                    return returnValue;
-                }
-
-                if (checked[newX][newY]) continue;
-
-                int newG = current.g + 1;
-                if (newG < gScore[newX][newY])
-                {
-                    gScore[newX][newY] = newG;
-
-                    // Compute new neighbor costs
-                    Node neighbor(newX, newY);
-                    neighbor.g = newG;
-                    neighbor.h = std::abs(newX - this->getX()) + std::abs(newY - this->getY()); // Manhattan distance
-                    neighbor.f = neighbor.g + neighbor.h;
-
-                    // Add neighbor to open list for further exploration
-                    unchecked.push(neighbor);
-                }
+                best[ny][nx] = proposedG;
+                previous[ny][nx] = Entity(x, y);
+                int heuristic = std::abs(nx - player.getX()) +
+                                std::abs(ny - player.getY());
+                frontier.push(Node(nx, ny, proposedG, heuristic));
             }
         }
     }
-    
-    //NO PATH (something went wrong)
-    return(Entity());
+    return start; // no route: stay in place, never jump to (0,0)
 }

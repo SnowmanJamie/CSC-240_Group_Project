@@ -3,34 +3,29 @@
 
 #include "entity.h"
 #include <string>
-#include <vector>
 
+// The Maze owns its fixed grid by value, so no raw pointers are shared.
 class Maze
 {
 public:
-    // Pre: None
-    // Post: Creates a maze with a starting layout
+    // Pre: None. Post: Creates the fixed maze layout.
     Maze();
-
-    // Pre: None
-    // Post: Displays the current maze
+    // Pre: Positions are initialized. Post: Prints maze and entities.
     void display(const Entity& player, const Entity& enemy, const Entity& exit) const;
-
-    // Pre: x and y represent coordinates to check
-    // Post: Returns true if the position is inside the maze
-    //       and is not a wall
+    // Pre: None. Post: Returns true only for a walkable in-bounds cell.
     bool isValidMove(int x, int y) const;
-
-    // Pre:  Maze is initialized
-    // Post: Returns the NxN size of the maze
-    int getSize() const; //to-do
+    // Pre: Maze initialized. Post: Returns row count (legacy method).
+    int getSize() const;
+    // Pre: Maze initialized. Post: Returns row count.
     int getRows() const;
+    // Pre: Maze initialized. Post: Returns column count.
     int getCols() const;
-
+    // Pre: Both points initialized. Post: Returns the direction of the
+    // shortest route to the exit, or a status if none exists.
+    std::string hintDirection(const Entity& player, const Entity& exit) const;
 private:
-    static const int ROWS{7}; //the number of rows in the maze
-    static const int COLS{9}; //the number of columns in the maze
-    static const int SIZE{10};//the NxN size of the maze (to-do)
+    static const int ROWS = 7;
+    static const int COLS = 9;
     unsigned char grid[ROWS][COLS] = {
         {1,1,1,1,1,1,1,1,1},
         {1,0,0,0,0,0,0,0,1},
@@ -39,7 +34,6 @@ private:
         {1,1,1,0,1,0,0,0,1},
         {1,0,0,0,0,0,1,0,1},
         {1,1,1,1,1,1,1,1,1}
-    }; //maze representation
+    };
 };
-
 #endif
